@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz App</title>
+</head>
+<body>
+  <h2>Simple GK Quiz</h2>
+  <form id="quizForm">
+    <label>Enter Your Name:</label><br>
+    <input type="text" id="name" required><br><br>
+
+    <label>Enter Your Mobile:</label><br>
+    <input type="text" id="mobile" required><br><br>
+
+    <p>Q1. What is the capital of India?</p>
+    <input type="radio" name="q1" value="Delhi"> Delhi<br>
+    <input type="radio" name="q1" value="Mumbai"> Mumbai<br><br>
+
+    <p>Q2. Who is the Prime Minister of India?</p>
+    <input type="radio" name="q2" value="Narendra Modi"> Narendra Modi<br>
+    <input type="radio" name="q2" value="Rahul Gandhi"> Rahul Gandhi<br><br>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    const FORM_URL = "https://formsubmit.co/gaurijha1511@gmail.com";
+
+    document.getElementById("quizForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const mobile = document.getElementById("mobile").value;
+
+      let score = 0;
+      if (document.querySelector('input[name="q1"]:checked')?.value === "Delhi") score++;
+      if (document.querySelector('input[name="q2"]:checked')?.value === "Narendra Modi") score++;
+
+      const total = 2;
+
+      // Send data to FormSubmit
+      fetch(FORM_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          Name: name,
+          Mobile: mobile,
+          Score: `${score}/${total}`,
+          Q1: document.querySelector('input[name="q1"]:checked')?.value || "Not Answered",
+          Q2: document.querySelector('input[name="q2"]:checked')?.value || "Not Answered"
+        })
+      });
+
+      alert(`Thank you ${name}! Your score is ${score}/${total}`);
+    });
+  </script>
+</body>
+</html>
